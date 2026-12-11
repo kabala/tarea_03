@@ -1,0 +1,42 @@
+{
+  "name": "tarea_03",
+  "version": "0.0.1",
+  "author": "Ionic Framework",
+  "homepage": "https://ionicframework.com/",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build",
+    "watch": "ng build --watch --configuration development"
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^21.2.0",
+    "@angular/compiler": "^21.2.0",
+    "@angular/core": "^21.2.0",
+    "@angular/forms": "^21.2.0",
+    "@angular/platform-browser": "^21.2.0",
+    "@angular/router": "^21.2.0",
+    "@capacitor/app": "9.0.2",
+    "@capacitor/core": "9.1.1",
+    "@capacitor/haptics": "9.0.0",
+    "@capacitor/keyboard": "9.0.0",
+    "@capacitor/preferences": "^9.0.2",
+    "@capacitor/status-bar": "9.0.2",
+    "@ionic/angular": "^9.0.0",
+    "ionicons": "^8.1.0",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^21.2.0",
+    "@angular/cli": "^21.2.0",
+    "@angular/compiler-cli": "^21.2.0",
+    "@angular/language-service": "^21.2.0",
+    "@capacitor/cli": "9.1.1",
+    "@ionic/angular-toolkit": "^13.0.0",
+    "typescript": "~5.9.0"
+  },
+  "prettier": "@ionic/prettier-config",
+  "description": "An Ionic project"
+}

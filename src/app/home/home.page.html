@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Mis Tareas</ion-title>
+  </ion-toolbar>
+  <ion-toolbar>
+    <ion-searchbar
+      placeholder="Buscar tarea..."
+      [(ngModel)]="textoBusqueda"
+      (ionInput)="filtrarTareas()"
+    ></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (tareasFiltradas.length === 0) {
+    <div class="mensaje-vacio">
+      @if (tareas.length === 0) {
+        <p>No tienes tareas registradas todavía.</p>
+        <p>Pulsa el botón <strong>+</strong> para añadir una nueva tarea.</p>
+      } @else {
+        <p>No se encontraron tareas para "{{ textoBusqueda }}".</p>
+      }
+    </div>
+  } @else {
+    <ion-list>
+      @for (tarea of tareasFiltradas; track tarea.id) {
+        <ion-item button detail="true" (click)="verDetalle(tarea.id)">
+          <ion-label>
+            <h2>{{ tarea.titulo }}</h2>
+            <p>{{ tarea.descripcion || 'Sin descripción' }}</p>
+          </ion-label>
+          <ion-badge
+            slot="end"
+            [color]="tarea.estado === 'completada' ? 'success' : 'warning'"
+          >
+            {{ tarea.estado === 'completada' ? 'Completada' : 'Pendiente' }}
+          </ion-badge>
+        </ion-item>
+      }
+    </ion-list>
+  }
+
+  <ion-fab slot="fixed" vertical="bottom" horizontal="end">
+    <ion-fab-button (click)="irANuevaTarea()">
+      <ion-icon name="add"></ion-icon>
+    </ion-fab-button>
+  </ion-fab>
+</ion-content>

@@ -1,0 +1,51 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/home"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle de Tarea</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  @if (tarea) {
+    <ion-card>
+      <ion-card-header>
+        <ion-card-subtitle>
+          <ion-badge [color]="tarea.estado === 'completada' ? 'success' : 'warning'">
+            {{ tarea.estado === 'completada' ? 'Completada' : 'Pendiente' }}
+          </ion-badge>
+        </ion-card-subtitle>
+        <ion-card-title>{{ tarea.titulo }}</ion-card-title>
+      </ion-card-header>
+
+      <ion-card-content>
+        <p class="descripcion">
+          {{ tarea.descripcion || 'Esta tarea no tiene descripción.' }}
+        </p>
+      </ion-card-content>
+    </ion-card>
+
+    <div class="acciones">
+      <ion-button
+        expand="block"
+        [color]="tarea.estado === 'pendiente' ? 'success' : 'warning'"
+        (click)="cambiarEstado()"
+      >
+        {{ tarea.estado === 'pendiente' ? 'Marcar como Completada' : 'Marcar como Pendiente' }}
+      </ion-button>
+
+      <ion-button expand="block" color="primary" (click)="editarTarea()">
+        Editar Tarea
+      </ion-button>
+
+      <ion-button expand="block" color="danger" (click)="eliminarTarea()">
+        Eliminar Tarea
+      </ion-button>
+
+      <ion-button expand="block" fill="outline" color="medium" (click)="volverALista()">
+        Volver a la lista
+      </ion-button>
+    </div>
+  }
+</ion-content>
